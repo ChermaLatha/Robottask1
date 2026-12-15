@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.13.5 on win32)" generated="2026-12-15T22:11:17.679286" rpa="false" schemaversion="5">
+<suite id="s1" name="TestCases" source="C:\Users\ajayk\PycharmProjects\RobotSpareBinAutomation\TestCases">
+<suite id="s1-s1" name="Login Test" source="C:\Users\ajayk\PycharmProjects\RobotSpareBinAutomation\TestCases\login_test.robot">
+<test id="s1-s1-t1" name="TC01 Verify Login And Logout With Valid Credentials" line="11">
+<kw name="Open Application" owner="keywords" type="SETUP">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-15T22:11:18.113688" level="INFO">====== WebDriver manager ======</msg>
+<msg time="2026-12-15T22:11:19.117990" level="INFO">Driver [C:\Users\ajayk\.wdm\drivers\chromedriver\win64\158.0.8127.107\chromedriver-win64/chromedriver.exe] found in cache by browser version</msg>
+<msg time="2026-12-15T22:11:19.118508" level="INFO">${driver_path} = C:\Users\ajayk\.wdm\drivers\chromedriver\win64\158.0.8127.107\chromedriver-win64/chromedriver.exe</msg>
+<var>${driver_path}</var>
+<arg>webdriver_manager.chrome.ChromeDriverManager().install()</arg>
+<arg>modules=webdriver_manager.chrome</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-15T22:11:18.039756" elapsed="1.078793"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-15T22:11:19.119693" level="INFO">${service} = &lt;selenium.webdriver.chrome.service.Service object at 0x0000019C20656CF0&gt;</msg>
+<var>${service}</var>
+<arg>selenium.webdriver.chrome.service.Service($driver_path)</arg>
+<arg>modules=selenium.webdriver.chrome.service</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-15T22:11:19.118813" elapsed="0.000926"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-15T22:11:19.122597" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x0000019C209446E0&gt;</msg>
+<var>${options}</var>
+<arg>selenium.webdriver.ChromeOptions()</arg>
+<arg>modules=selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-15T22:11:19.119957" elapsed="0.002699"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--incognito</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-12-15T22:11:19.122840" elapsed="0.000337"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--start-maximized</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-12-15T22:11:19.123296" elapsed="0.000231"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-15T22:11:19.124081" level="INFO">Opening browser 'chrome' to base url 'https://robotsparebinindustries.com/'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<arg>service=${service}</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-15T22:11:19.123792" elapsed="6.549779"/>
+</kw>
+<kw name="Set Selenium Timeout" owner="SeleniumLibrary">
+<arg>${TIMEOUT}</arg>
+<doc>Sets the timeout that is used by various keywords.</doc>
+<status status="PASS" start="2026-12-15T22:11:25.673971" elapsed="0.001587"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${USERNAME_FIELD}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-15T22:11:25.675793" elapsed="0.029818"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Application opened successfully</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-15T22:11:25.705872" elapsed="0.000573"/>
+</kw>
+<status status="PASS" start="2026-12-15T22:11:18.038966" elapsed="7.667766"/>
+</kw>
+<kw name="Login To Application" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${USERNAME_FIELD}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-15T22:11:25.709101" elapsed="0.019042"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-15T22:11:25.729038" level="INFO">Typing text 'maria' into text field 'xpath=//input[@id='username']'.</msg>
+<arg>${USERNAME_FIELD}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-15T22:11:25.728519" elapsed="0.107513"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-15T22:11:25.836861" level="INFO">Typing password into text field 'xpath=//input[@id='password']'.</msg>
+<msg time="2026-12-15T22:11:25.875659" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${PASSWORD_FIELD}</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-15T22:11:25.836353" elapsed="0.100661"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-12-15T22:11:25.937215" elapsed="0.026597"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-15T22:11:25.964297" level="INFO">Clicking button 'xpath=//button[normalize-space()='Log in']'.</msg>
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-15T22:11:25.964012" elapsed="0.091649"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Login credentials submitted</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-15T22:11:26.055888" elapsed="0.000478"/>
+</kw>
+<arg>${USERNAME}</arg>
+<arg>${PASSWORD}</arg>
+<status status="PASS" start="2026-12-15T22:11:25.708456" elapsed="0.348058"/>
+</kw>
+<kw name="Verify Successful Login" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${SALES_FORM}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-15T22:11:26.057166" elapsed="1.679798"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-15T22:11:27.751387" level="INFO">Element 'id=sales-form' is displayed.</msg>
+<arg>${SALES_FORM}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-15T22:11:27.737227" elapsed="0.014264"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-15T22:11:27.770292" level="INFO">Element 'id=logout' is displayed.</msg>
+<arg>${LOGOUT_BUTTON}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-15T22:11:27.751672" elapsed="0.018778"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-15T22:11:27.771004" level="INFO">Login successful</msg>
+<arg>Login successful</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-15T22:11:27.770704" elapsed="0.000348"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Login verified successfully</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-15T22:11:27.771184" elapsed="0.000364"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-12-15T22:11:28.282867" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-1.png"&gt;&lt;img src="selenium-screenshot-1.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-12-15T22:11:27.771921" elapsed="0.511097"/>
+</kw>
+<status status="PASS" start="2026-12-15T22:11:26.056874" elapsed="2.226616"/>
+</kw>
+<kw name="Logout From Application" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${LOGOUT_BUTTON}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-15T22:11:28.284385" elapsed="0.017159"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-15T22:11:28.302105" level="INFO">Clicking element 'id=logout'.</msg>
+<arg>${LOGOUT_BUTTON}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-15T22:11:28.301780" elapsed="0.066632"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Logout button clicked</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-15T22:11:28.368730" elapsed="0.000592"/>
+</kw>
+<status status="PASS" start="2026-12-15T22:11:28.283967" elapsed="0.085495"/>
+</kw>
+<kw name="Verify Successful Logout" owner="keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${USERNAME_FIELD}</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-15T22:11:28.370414" elapsed="0.223697"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-12-15T22:11:28.609401" level="INFO">Element 'xpath=//button[normalize-space()='Log in']' is displayed.</msg>
+<arg>${LOGIN_BUTTON}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-15T22:11:28.594318" elapsed="0.015187"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-15T22:11:28.610049" level="INFO">Logout successful</msg>
+<arg>Logout successful</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-15T22:11:28.609738" elapsed="0.000360"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Logout verified successfully</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-15T22:11:28.610236" elapsed="0.000350"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2026-12-15T22:11:29.780577" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-2.png"&gt;&lt;img src="selenium-screenshot-2.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2026-12-15T22:11:28.610761" elapsed="1.169968"/>
+</kw>
+<status status="PASS" start="2026-12-15T22:11:28.370056" elapsed="1.410830"/>
+</kw>
+<kw name="Close Application" owner="keywords" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-15T22:11:29.781847" elapsed="2.308884"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Browser closed successfully</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-12-15T22:11:32.090976" elapsed="0.000446"/>
+</kw>
+<status status="PASS" start="2026-12-15T22:11:29.781389" elapsed="2.310123"/>
+</kw>
+<doc>Verify successful login using valid
+credentials and logout functionality.</doc>
+<tag>Login</tag>
+<tag>Regression</tag>
+<tag>Smoke</tag>
+<status status="PASS" start="2026-12-15T22:11:18.037946" elapsed="14.053727"/>
+</test>
+<doc>Validate login and logout functionality
+of Robot Spare Bin Industries application.</doc>
+<status status="PASS" start="2026-12-15T22:11:17.731027" elapsed="14.361350"/>
+</suite>
+<status status="PASS" start="2026-12-15T22:11:17.681600" elapsed="14.411610"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">Login</stat>
+<stat pass="1" fail="0" skip="0">Regression</stat>
+<stat pass="1" fail="0" skip="0">Smoke</stat>
+</tag>
+<suite>
+<stat name="TestCases" id="s1" pass="1" fail="0" skip="0">TestCases</stat>
+<stat name="Login Test" id="s1-s1" pass="1" fail="0" skip="0">TestCases.Login Test</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
