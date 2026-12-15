@@ -1,4 +1,4 @@
-# Created by ajayk at 15-12-2026
+
 
 *** Settings ***
 Documentation    Validate login and logout functionality
